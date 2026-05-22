@@ -16,10 +16,7 @@ public class CatalogContextSeed
         var retryForAvailability = retry;
         try
         {
-            if (catalogContext.Database.IsSqlServer())
-            {
-                catalogContext.Database.Migrate();
-            }
+            catalogContext.Database.EnsureCreated();
 
             if (!await catalogContext.CatalogBrands.AnyAsync())
             {
